@@ -7,6 +7,29 @@
 
 A small RAG system built and evaluated locally (Ollama: `llama3.2:3b`, `nomic-embed-text`; ChromaDB). The goal was not a demo but a measured system: every design choice below was tested against an eval set.
 
+**Headline results** (default config: 0.95 distance threshold + lexical grounded check, local `llama3.2:3b` + `nomic-embed-text`, ChromaDB):
+- **Tuning sets:** 9/10 easy and 3/4 hard questions answered with correct citations, and every out-of-scope question correctly refused (11/11).
+- **Held-out set (10-document corpus):** 10/10 answered, 9/9 correctly refused. This is optimistic: the questions were drafted after seeing tuning results and the set is small (see *Held-out caveats*).
+- **Caching:** latency cut by about 86% (168.8s to 24.4s) and prompt tokens by about 76% on repeated questions.
+
+## Repository layout
+
+The numbered folders are the experiments in the order they were built; each step reuses code from the earlier ones.
+
+| Path | Purpose |
+|---|---|
+| `01-rag/` | Baseline: sentence-window chunking, embeddings, and storage in ChromaDB (`ingest.py`), then plain retrieval + answer (`ask.py`) |
+| `02-structured/` | Structured (validated JSON) answers, distance threshold, grounded check, retry/abstain (`ask_structured.py` is the core module) |
+| `03-evals/` | Eval sets, eval runners, and saved `results_*.txt` |
+| `04-agents/` | Tool-calling agent experiment |
+| `05-cost-cache/` | Token metering and answer caching |
+| `06-serve/` | FastAPI server (`server.py`) |
+| `scripts/` | Dataset validation and ChromaDB helper scripts |
+| `tests/` | pytest suite (run in CI) |
+| `data/` | Source documents used for the knowledge base |
+
+The scripts add the earlier step folders to `sys.path` rather than being installed as a package, so run them from the repository root.
+
 ## Pipeline
 1. `01-rag/ingest.py`: sentence-window chunking (2 sentences, stride 1) -> embeddings -> ChromaDB
 2. `02-structured/ask_structured.py`: retrieve -> distance threshold -> LLM returns validated JSON (`answer`, `answerable`, `citations`, `evidence`) -> checks -> retry or abstain
@@ -93,7 +116,7 @@ Pointing the client at an unreachable port fails after 3.0 seconds with a Connec
 
 ## Serving (06-serve)
 
-A FastAPI app (`06-serve/server.py`) exposes `GET /health` and `POST /ask` (validated input, structured JSON reply with `answerable`, `citations`, `evidence`, `cached`, `seconds`; HTTP 503 on backend errors). It is packaged as a Docker image (`Dockerfile`, minimal `requirements-serve.txt`). The container reaches Ollama on the host with `--network host` (Docker Engine inside WSL Ubuntu); documents and the vector store are mounted as volumes, so the image contains no data.
+A FastAPI app (`06-serve/server.py`) exposes `GET /health` and `POST /ask` (validated input, structured JSON reply with `answerable`, `citations`, `evidence`, `cached`, `seconds`; HTTP 503 on backend errors). It is packaged as a Docker image (`Dockerfile`, installing `requirements.txt`). The container reaches Ollama on the host with `--network host` (Docker Engine inside WSL Ubuntu); documents and the vector store are mounted as volumes, so the image contains no data.
 
 Smoke test, local server and container:
 
@@ -129,12 +152,6 @@ The corpus was extended from 5 to 10 documents (SQL, HTTP, bash scripting, pytes
 | Correct abstention | 9/9 (5 near-misses, 4 off-topic) |
 | Total time | 538.8s (slowest, an abstention: 192.3s) |
 
-### Held-out caveats
-- The questions were drafted by an AI assistant that had already seen the earlier tuning results, so this is not a blind test.
-- 19 questions only: a perfect score bounds the failure rate rather than proving it is zero (rule of three: up to about 16% at 95% confidence).
-- Many answerable questions echo the wording of their document, which is easier than the tuning set (this set scored higher than the tuning set, which suggests easier questions rather than a better system). Only 5 near-miss questions.
-- The earlier tables in this README were measured on the original 5-document corpus; see the sensitivity check below for the 10-document corpus.
-- The near-miss abstentions were slow (20s to 192s), consistent with retries before giving up.
 ### Held-out caveats
 - The questions were drafted by an AI assistant that had already seen the earlier tuning results, so this is not a blind test.
 - 19 questions only: a perfect score bounds the failure rate rather than proving it is zero (rule of three: up to about 16% at 95% confidence).
