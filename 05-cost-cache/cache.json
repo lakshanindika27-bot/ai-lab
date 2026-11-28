@@ -1,0 +1,74 @@
+{
+ "f2f45fa2833e20bcb013bcb79f5b0fc359b3342a21388d0af1e56cc74df512b8": {
+  "answer": "Create one with python3 -m venv .venv and activate it with source .venv/bin/activate.",
+  "answerable": true,
+  "citations": [
+   "python_basics.txt"
+  ],
+  "evidence": "Create one with python3 -m venv .venv and activate it with source .venv/bin/activate."
+ },
+ "b1ba8bcb319c316cd0f0c5b61b9ca8d34857211df39c6ce251ec0be015f6fe3d": {
+  "answer": "activate it with source .venv/bin/activate.",
+  "answerable": true,
+  "citations": [
+   "python_basics.txt"
+  ],
+  "evidence": "activate it with source .venv/bin/activate."
+ },
+ "16c5c4a3963486f04304bde1fa4eda49b0335787d8c0be5daa67eb1b0a12b9f3": {
+  "answer": "A running instance of an image",
+  "answerable": true,
+  "citations": [
+   "docker_basics.txt"
+  ],
+  "evidence": "A container is a running instance of an image."
+ },
+ "3fb7ded22ee979fcddc65e76b552dac675bfa01f170e2c8f7d56a52d7a2dcbfb": {
+  "answer": "docker build",
+  "answerable": true,
+  "citations": [
+   "docker_basics.txt"
+  ],
+  "evidence": "A Dockerfile lists the steps to build the image."
+ },
+ "fda36b39f23cde207746ad50ad2982256bafeefccc8ec3a926551c8de9678572": {
+  "answer": "git commit -m \"message\"",
+  "answerable": true,
+  "citations": [
+   "git_basics.txt"
+  ],
+  "evidence": "Use git init to create a repository, git add to stage files, and git commit -m \"message\" to save a snapshot."
+ },
+ "83e8eadbcede0400a7dd65c45d9046605f7b405c22b85ad648d9f8cef967a9ef": {
+  "answer": "git log",
+  "answerable": true,
+  "citations": [
+   "git_basics.txt"
+  ],
+  "evidence": "git log shows the commit history."
+ },
+ "df606f29abd18db4ba6ea913e76ec70da814d0f9acc05bb78e488f7ec00f9c4b": {
+  "answer": "chmod",
+  "answerable": true,
+  "citations": [
+   "linux_basics.txt"
+  ],
+  "evidence": "chmod changes file permissions."
+ },
+ "39f75d0c0a040b000bee7f7ee8b34fc3ae25c36d42333f33826913a2489851fc": {
+  "answer": "grep",
+  "answerable": true,
+  "citations": [
+   "linux_basics.txt"
+  ],
+  "evidence": "The grep command searches for text inside files."
+ },
+ "5f3d59e7c85ed858d4ae900125cf68d94575797627fe7d9e5e7ba59d27b880d9": {
+  "answer": "Pydantic models",
+  "answerable": true,
+  "citations": [
+   "fastapi_basics.txt"
+  ],
+  "evidence": "FastAPI uses Pydantic models to validate request and response data."
+ }
+}

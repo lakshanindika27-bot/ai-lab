@@ -1,6 +1,6 @@
-.venv/
-.env
+venv/
 __pycache__/
-*.pyc
+.pytest_cache/
+.env
 chroma_db/
-05-cost-cache/cache.json
+*.log
