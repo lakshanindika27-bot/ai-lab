@@ -5,3 +5,14 @@ __pycache__/
 .env
 chroma_db/
 *.log
+*.save
+*.save.*
+*.bak
+*.bak.*
+*.py[cod]
+.coverage
+htmlcov/
+backups/
+security-audit.json
+dependency-audit.txt
+05-cost-cache/cache.json
