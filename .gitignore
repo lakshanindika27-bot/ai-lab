@@ -16,3 +16,5 @@ backups/
 security-audit.json
 dependency-audit.txt
 05-cost-cache/cache.json
+self-driving/*.mp4
+self-driving/road*.jpg
