@@ -166,3 +166,11 @@ The 25 tuning questions were re-run after the corpus grew from 5 to 10 documents
 |---|---|---|
 | Easy: answered / citation / abstention | 9/10, 9/10, 5/5 | 9/10, 9/10, 5/5 |
 | Hard: answered / citation / abstention | 3/4, 3/4, 6/6 | 3/4, 3/4, 6/6 |
+
+## Other projects in this repo
+
+| Project | What it shows |
+|---|---|
+| [`text-classifier/`](text-classifier/) | TF-IDF + logistic regression (accuracy 0.89), served with FastAPI, tested with pytest, packaged with Docker |
+| [`self-driving/`](self-driving/) | OpenCV lane detection with temporal smoothing; both lanes shown in 98% of frames, line jitter cut from 18 px to 3 px |
+| [`rl-driving/`](rl-driving/) | DQN agent on highway-env vs a random baseline; crash rate 96% to 70% after 30k steps (single seed) |
