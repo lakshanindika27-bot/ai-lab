@@ -1,3 +1,47 @@
+# Text Classifier API
+
+Classifies text into 4 topics (space, hockey, graphics, politics) using TF-IDF + logistic regression,
+served with FastAPI, tested with pytest and packaged with Docker.
+
+Data: 20 Newsgroups (`sci.space`, `rec.sport.hockey`, `comp.graphics`, `talk.politics.misc`), with headers,
+footers and quoted replies removed. Evaluated on the standard test split (1492 documents).
+
+## Results
+
+| Class | Precision | Recall | F1 |
+|---|---|---|---|
+| comp.graphics | 0.92 | 0.90 | 0.91 |
+| rec.sport.hockey | 0.97 | 0.92 | 0.94 |
+| sci.space | 0.78 | 0.89 | 0.84 |
+| talk.politics.misc | 0.89 | 0.81 | 0.85 |
+| **Accuracy / macro F1** | | | **0.89 / 0.89** |
+
+## Run locally
+```bash
+pip install -r requirements.txt
+python train.py                      # trains and writes models/classifier.joblib
+uvicorn app.main:app --reload        # http://127.0.0.1:8000/docs
+pytest -q
+```
+
+## Run with Docker
+```bash
+docker build -t text-classifier .
+docker run -p 8000:8000 text-classifier
+```
+Add `-e ANTHROPIC_API_KEY` to enable the Claude backend for explanations (see below). Reaching an Ollama server
+on the host from inside the container needs `OLLAMA_URL`; that path is untested.
+
+## Example
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" \
+  -d '{"text": "NASA launched a new rocket to orbit the moon"}'
+```
+Returns `{"label": "sci.space", "confidence": 0.954}`.
+
+## Limitations
+- Only 4 topics, a classical TF-IDF baseline; not tuned beyond default settings.
+- Trained and tested on the same newsgroup style of text; it will not generalise to other kinds of text.
 
 ## Explanations (optional)
 `POST /predict` with `"explain": true` also returns the words that pushed the model toward its label
