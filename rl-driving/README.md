@@ -33,3 +33,6 @@ python rl_drive.py video --out trained.mp4
 After 30k training steps (about 58 minutes on CPU) the DQN agent roughly doubles the reward and cuts the crash rate
 from 96% to 70% versus random actions. It learned to avoid some collisions but still crashes in most episodes,
 so it is not a competent driver yet; more training steps or a different algorithm would be the next experiment.
+
+## Demo
+[Watch the 3-minute demo video](PASTE_YOUTUBE_LINK_HERE)

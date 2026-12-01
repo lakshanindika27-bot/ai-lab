@@ -32,3 +32,6 @@ python lane_video2.py drive.mp4 out.mp4     # video, prints the metrics above
 - Lane changes are briefly rejected by the outlier filter.
 - Fails on snow, heavy occlusion, or faint markings. Production systems use deep learning.
 - The test video is licensed stock footage and is not included in this repo.
+
+## Demo
+[Watch the 3-minute demo video](PASTE_YOUTUBE_LINK_HERE)

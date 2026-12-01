@@ -71,3 +71,6 @@ Explanations from the small local model are simple; the Claude backend was not b
 - Degrades gracefully: if no backend answers, the prediction is still returned with `explanation_error` set.
 - Tests mock the LLM backends (fake Ollama server), so the test suite needs no key, model or network.
 - `explain` is off by default because of the latency above.
+
+## Demo
+[Watch the 3-minute demo video](PASTE_YOUTUBE_LINK_HERE)
